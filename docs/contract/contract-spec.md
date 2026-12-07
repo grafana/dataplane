@@ -15,13 +15,13 @@ The following data frame types are available:
 - [Time series](./timeseries.md)
   - [Wide](./timeseries.md#time-series-wide-format-timeserieswide)
   - [Long](./timeseries.md#time-series-long-format-timeserieslong-sql-like)
-  - [Full Long](./timeseries.md#time-series-full-long-format)
+  - [Full Long (SQL expressions only)](./timeseries.md#time-series-full-long-format)
   - [Multi](./timeseries.md#time-series-multi-format-timeseriesmulti)
 - [Numeric](./numeric.md)
   - [Wide](./numeric.md#numeric-wide-format-numericwide)
   - [Multi](./numeric.md#numeric-multi-format-numericmulti)
   - [Long](./numeric.md#numeric-long-format-numericlong-sql-table-like)
-  - [Full Long](./numeric.md#numeric-full-long-format)
+  - [Full Long (SQL expressions only)](./numeric.md#numeric-full-long-format)
 - [Heatmap](./heatmap.md)
   - [Rows](./heatmap.md#heatmap-rows-heatmaprows)
   - [Cells](./heatmap.md#heatmap-cells-heatmapcells)
@@ -39,11 +39,11 @@ When a SQL expression references a query that returns numeric or time series dat
 | `__display_name__` | String | The data source's display name for the metric, when provided. Grafana includes this column when a display name is available and uses `null` for rows without one. |
 | One column per label key | String | The label value for the row. `null` means the label key is absent for that row. An empty string means the key is present with an empty value. |
 
-Time Series Full Long also includes a `time` column. Full Long stores labels in row values and leaves field-level labels unset. The metric name and the set of labels present in the row identify the numeric item or time series. This preserves the identity of items and series with different label keys when reshaping the data between tabular and Wide or Multi formats.
+Time Series Full Long also includes a `time` column. Full Long stores labels in row values and leaves field-level labels unset. The metric name and the labels present in each row identify the numeric item or time series, even when different items or series have different sets of label keys.
 
 Grafana uses the label key as the column name. If it matches a generated column name, ignoring case, Grafana adds a `label_` prefix and repeats the prefix as needed to avoid existing names. For example, a time series label named `time` becomes `label_time` if that name is available.
 
-For examples of querying the converted frame, refer to [SQL expressions](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/query-transform-data/sql-expressions/#sql-conversion-rules).
+For an example of querying the converted frame, refer to [SQL expressions examples](https://grafana.com/docs/grafana/latest/visualizations/panels-visualizations/query-transform-data/sql-expressions/#sql-expressions-examples).
 
 ## Data sets 
 

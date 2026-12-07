@@ -274,9 +274,9 @@ Additional Properties or Considerations:
 
 ## Time Series Full Long Format
 
-Grafana sets `Frame.Meta.Type` to `timeseries-full-long`.
+For [SQL expressions](./contract-spec.md#full-long-in-sql-expressions), data sources return Time Series Wide or Time Series Multi and Grafana generates Time Series Full Long. Grafana sets `Frame.Meta.Type` to `timeseries-full-long` and leaves `Frame.Meta.TypeVersion` at its default of `0.0`.
 
-Grafana converts Time Series Wide and Time Series Multi inputs to this format for [SQL expressions](./contract-spec.md#full-long-in-sql-expressions). Each row represents one sample. The `time` column contains the timestamp, `__metric_name__` identifies the metric, and `__value__` holds the sample value. Grafana sorts rows by timestamp in ascending order and then by metric name. Multiple series can have samples at the same timestamp.
+Each row represents one sample. The `time` column contains the timestamp, `__metric_name__` identifies the metric, and `__value__` holds the sample value. Grafana sorts rows by timestamp in ascending order and then by metric name. Multiple series can have samples at the same timestamp.
 
 | `time` (UTC) | `__value__` | `__metric_name__` | `host` | `region` |
 | --- | ---: | --- | --- | --- |

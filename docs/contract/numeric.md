@@ -137,9 +137,11 @@ Remainder Data
 
 ## Numeric Full Long Format
 
-Grafana sets `Frame.Meta.Type` to `numeric-full-long`.
+For [SQL expressions](./contract-spec.md#full-long-in-sql-expressions), data sources return Numeric Wide or Numeric Multi and Grafana generates Numeric Full Long. Grafana sets `Frame.Meta.Type` to `numeric-full-long` and leaves `Frame.Meta.TypeVersion` at its default of `0.0`.
 
-Grafana converts Numeric Wide and Numeric Multi inputs to this format for [SQL expressions](./contract-spec.md#full-long-in-sql-expressions). Each row represents one numeric item. Numeric Long uses a separate numeric column for each metric name. Numeric Full Long stores the metric name in `__metric_name__` and puts all metric values in `__value__`.
+Each row represents one numeric item. Numeric Long uses a separate numeric column for each metric name. Numeric Full Long stores the metric name in `__metric_name__` and puts all metric values in `__value__`.
+
+If a Prometheus **Both** query returns Numeric Multi instant results and Time Series Multi range results together, Grafana converts both to a single [Time Series Full Long](./timeseries.md#time-series-full-long-format) frame with a `time` column.
 
 | `__metric_name__` | `__value__` | `host` | `region` |
 | --- | ---: | --- | --- |
