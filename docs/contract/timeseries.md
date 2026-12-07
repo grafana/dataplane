@@ -14,7 +14,7 @@ Data frames of the kind _time series_ have the following properties:
   - It can be a numeric or bool field. For numeric values
     - Go: Float64, \*Float64, or Int64 etc
     - in JS 'number'
-  - The series name comes the Value Field's Name property
+  - The series name comes from the value field's name, except in [Time Series Full Long](#time-series-full-long-format), where it comes from the `__metric_name__` column.
 
 ### Invalid Cases
 
@@ -272,7 +272,23 @@ Additional Properties or Considerations:
 - Since dimensions are represented in fields that are present for all derived series, this can not hold mixed dimension keys so all series will have the same set of dimension keys. For example, one could not have net.bytes&#123;host="a"&#125; and net.bytes&#123;host="a",int="eth0"&#125; together - the first would have to become net.bytes&#123;host="a",**int=""**&#125;
 - It is unclear if a bool type Field should be considered a value field (e.g. and up/down metric) or a dimension (where it would be treated conceptually like labels)
 
+## Time Series Full Long Format
+
+Grafana sets `Frame.Meta.Type` to `timeseries-full-long`.
+
+Grafana converts Time Series Wide and Time Series Multi inputs to this format for [SQL expressions](./contract-spec.md#full-long-in-sql-expressions). Each row represents one sample. The `time` column contains the timestamp, `__metric_name__` identifies the metric, and `__value__` holds the sample value. Grafana sorts rows by timestamp in ascending order and then by metric name. Multiple series can have samples at the same timestamp.
+
+| `time` (UTC) | `__value__` | `__metric_name__` | `host` | `region` |
+| --- | ---: | --- | --- | --- |
+| `2022-04-27 05:00` | 1 | `cpu` | `a` | `null` |
+| `2022-04-27 05:00` | 6 | `cpu` | `a` | `""` |
+| `2022-04-27 06:00` | 12 | `memory` | `a` | `west` |
+
+Time Series Long uses a separate numeric column for each metric name and represents every label key on every series. Time Series Full Long uses a shared numeric column and preserves which label keys belong to each series. Here, the first `cpu` sample belongs to a series without a `region` label, and the second belongs to a series with an empty `region` value.
+
 ## Converting Between Time Series Formats
+
+The table below covers Wide, Multi, and Long. For conversion to Full Long, see [Full Long in SQL expressions](./contract-spec.md#full-long-in-sql-expressions).
 
 <table>
    <tr>

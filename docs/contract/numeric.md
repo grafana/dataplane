@@ -135,6 +135,20 @@ Remainder Data
 - Any additional frames with a different or no type indicator
 - Any time fields
 
+## Numeric Full Long Format
+
+Grafana sets `Frame.Meta.Type` to `numeric-full-long`.
+
+Grafana converts Numeric Wide and Numeric Multi inputs to this format for [SQL expressions](./contract-spec.md#full-long-in-sql-expressions). Each row represents one numeric item. Numeric Long uses a separate numeric column for each metric name. Numeric Full Long stores the metric name in `__metric_name__` and puts all metric values in `__value__`.
+
+| `__metric_name__` | `__value__` | `host` | `region` |
+| --- | ---: | --- | --- |
+| `cpu` | 1 | `a` | `null` |
+| `cpu` | 6 | `a` | `""` |
+| `memory` | 12 | `a` | `west` |
+
+The first `cpu` item has only the `host` label. The second also has the `region` label, with an empty value. Both items can appear in the same frame and keep their distinct label sets.
+
 ## Notes
 
 [^9]: Other than this connection, "Long" is perhaps a bad name in this context, numeric table perhaps?
