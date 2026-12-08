@@ -1,4 +1,4 @@
-name: Add issues & PRs to Grafana Data Source Plugins Squad project
+name: Add issues & PRs to Grafana Data Sources Core Services Squad project
 on:
   issues:
     types:
@@ -13,3 +13,5 @@ jobs:
       contents: read
       id-token: write
     uses: grafana/data-sources-ci-workflows/.github/workflows/reusable-add-to-project.yml@main # zizmor: ignore[unpinned-uses]
+    with:
+      project-url: https://github.com/orgs/grafana/projects/699 # Data Sources Core Services Squad
