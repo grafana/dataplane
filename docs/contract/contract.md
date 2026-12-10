@@ -65,23 +65,27 @@ While this may involve extra work for the user, defining the data plane type is 
 
 ## List of data sources that use the data plane
 
-As of October 2025, the following data sources send data plane data in at least some of their responses:
+As of December 2026, the following open source data source plugins send data plane data in at least some of their responses:
 
-- Prometheus, including Amazon and Azure variants
-- Loki
-- Azure Monitor 
+- Amazon Athena
+- Amazon Redshift
+- Amazon Timestream
 - Azure Data Explorer
-- Bigquery
-- Clickhouse
-- Cloudlflare
-- Databricks
-- Influx
+- Azure Monitor
+- ClickHouse
+- Elasticsearch
+- Google BigQuery
+- Google Cloud Monitoring
+- Infinity
+- InfluxDB
+- Loki
+- Microsoft SQL Server
 - MySQL
-- New Relic
-- Oracle 
-- Postgres 
-- Snowflake
-- Victoria metrics
+- OpenTSDB
+- PostgreSQL
+- Prometheus, including Amazon and Azure variants
+- VictoriaLogs
+- VictoriaMetrics
 
 To see examples of data planes, refer to [data plane example data](https://github.com/grafana/dataplane/tree/main/examples/data) in GitHub.
 
